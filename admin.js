@@ -5,8 +5,8 @@
   const seed = {
     projects: defaults.projects || [], profile: {
       name: 'Hammad Hanif', title: 'Full Stack Developer | React | Next.js | Node.js | Python | AI | WordPress',
-      email: 'hamadhanif267@gmail.com', phone: '03191637629', location: 'Chichawatni, Pakistan',
-      github: 'https://github.com/hammadhanif267', linkedin: 'https://www.linkedin.com/in/hammadhanif-dev/', website: 'https://hammad-hanif-portfolio.vercel.app',
+      email: 'hamadhanif267@gmail.com', phone: '03017379199', location: 'A1 Block Johar Town, Lahore',
+      github: 'https://github.com/hammadhanif267', linkedin: 'https://www.linkedin.com/in/hammadhanif-dev/', website: 'https://hammad-hanif-portfolio.vercel.app/',
       facebook: 'https://www.facebook.com/thehammaddev', instagram: 'https://www.instagram.com/thehammaddev/', whatsapp: '03191637629',
       summary: 'Full Stack Developer skilled in Next.js, React.js, Node.js, MongoDB, and Python, with experience building web apps, REST APIs, WordPress sites, and AI/ML projects.',
       eyebrow: 'FULL STACK DEVELOPER · NEXT.JS · PYTHON · AI', headline: 'I build scalable web applications.',

@@ -14,11 +14,12 @@
     const experience = d.experience || [];
     const languages = d.languages || [];
     const contacts = [
-      contactLink(p.email ? `mailto:${p.email}` : '', 'fa-solid fa-envelope', 'Email'),
+      contactLink(p.email ? `mailto:${p.email}` : '', 'fa-solid fa-envelope', p.email || 'Email'),
       contactLink(p.github, 'fa-brands fa-github', 'GitHub'),
       contactLink(p.linkedin, 'fa-brands fa-linkedin', 'LinkedIn'),
-      contactLink(p.website, 'fa-solid fa-briefcase', 'Portfolio'),
-      contactLink(p.phone ? `tel:${String(p.phone).replace(/[^+\d]/g,'')}` : '', 'fa-solid fa-phone', 'Phone')
+      contactLink(p.website, 'fa-solid fa-globe', 'Portfolio'),
+      contactLink(p.phone ? `tel:${String(p.phone).replace(/[^+\d]/g,'')}` : '', 'fa-solid fa-phone', p.phone || 'Phone'),
+      contactLink(p.location ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.location)}` : '', 'fa-solid fa-location-dot', p.location || 'Location')
     ].filter(Boolean).join('<span class="contact-separator">|</span>');
     root.innerHTML = `${draftMode ? '<div class="draft-note"><i class="fa-solid fa-pen-to-square"></i> Draft preview — these changes are not live until you publish them.</div>' : ''}
       <header class="resume-head"><h1>${esc(p.name || 'Hammad Hanif')}</h1><div class="resume-title">${esc(p.title || 'Full Stack Developer')}</div><nav class="contact" aria-label="CV contact details">${contacts}</nav></header>
@@ -39,5 +40,40 @@
     const data = await response.json();
     render(data);
   }
+
+  const downloadButton = document.getElementById('downloadCvBtn');
+  if (downloadButton) downloadButton.addEventListener('click', async () => {
+    const original = downloadButton.innerHTML;
+    downloadButton.disabled = true;
+    downloadButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Preparing PDF…';
+    try {
+      if (typeof window.html2pdf === 'function') {
+        const options = {
+          margin: 0,
+          filename: 'Hammad_Hanif_CV.pdf',
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['css', 'legacy'] }
+        };
+        await window.html2pdf().set(options).from(root).save();
+      } else {
+        const previousTitle = document.title;
+        document.title = 'Hammad_Hanif_CV';
+        window.print();
+        document.title = previousTitle;
+      }
+    } catch (error) {
+      console.error('CV download failed:', error);
+      const previousTitle = document.title;
+      document.title = 'Hammad_Hanif_CV';
+      window.print();
+      document.title = previousTitle;
+    } finally {
+      downloadButton.disabled = false;
+      downloadButton.innerHTML = original;
+    }
+  });
+
   load().catch(error => { root.innerHTML = `<div class="resume-error"><i class="fa-solid fa-triangle-exclamation"></i><h1>CV unavailable</h1><p>${esc(error.message)}</p><button onclick="location.reload()">Try again</button></div>`; });
 })();

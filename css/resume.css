@@ -1,48 +1,231 @@
-*{box-sizing:border-box}
-html{background:#eef2f7}
-body{margin:0;background:#eef2f7;color:#111;font-family:Arial,Helvetica,sans-serif}
-.resume-actions{width:min(100% - 28px,210mm);margin:20px auto 14px;display:flex;justify-content:space-between;align-items:center;gap:14px}
-.resume-actions a{color:#26364a;text-decoration:none;font-weight:700;font-size:14px}
-.resume-actions button,.resume-error button{border:0;border-radius:7px;background:#111827;color:#fff;padding:11px 16px;font-weight:700;cursor:pointer}
-.resume{width:210mm;min-height:297mm;margin:0 auto 35px;background:#fff;padding:17mm 15mm 15mm;box-shadow:0 12px 42px #0f172a18}
-.resume-head{text-align:center;margin:0 0 19px}
-.resume-head h1{font-size:27pt;line-height:1.15;margin:0 0 5px;font-weight:700;letter-spacing:-.35px}
-.resume-title{font-size:12.5pt;line-height:1.35;font-weight:400;color:#111}
-.contact{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:17px;font-size:11pt;line-height:1.5}
-.contact a{display:inline-flex;align-items:center;gap:5px;color:#0645ad;text-decoration:none;white-space:nowrap}
-.contact a i{font-size:17px;color:#000000!important}
-.contact a{color:#0645ad}
-.resume-actions button:disabled{opacity:.65;cursor:wait}
-.contact-separator{color:#111;margin:0 1px}
-.resume section{margin:16px 0 0}
-.resume h2{font-size:18pt;line-height:1.2;margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid #bfc3c8;color:#080808;font-weight:700;letter-spacing:-.2px}
-.resume p{font-size:11.1pt;line-height:1.48;margin:7px 0;color:#111}
-.resume p b,.resume li b{font-weight:700}
-.resume-list{margin:7px 0 0;padding-left:26px}
-.resume-list li{font-size:11.1pt;line-height:1.48;padding-left:4px;margin:2px 0}
-.resume .muted{color:#333}
-.resume footer{display:none}
-.draft-note{font-size:10px;color:#7c3d00;background:#fff7ed;border:1px solid #fed7aa;padding:8px 10px;margin:-7mm 0 8mm;text-align:center;border-radius:5px}
-.resume-loading,.resume-error{text-align:center;padding:80px 20px;color:#64748b}
-.resume-error h1{color:#172033}.resume-error button{margin-top:12px}
-@page{size:A4;margin:0}
-@media print{
- html,body{width:210mm;min-height:297mm;background:#fff}
- .resume-actions,.draft-note{display:none!important}
- .resume{width:210mm;min-height:297mm;margin:0;padding:17mm 15mm 15mm;box-shadow:none}
- .resume section{break-inside:auto;page-break-inside:auto}
- .resume h2{break-after:avoid;page-break-after:avoid}
- .resume p,.resume li{orphans:2;widows:2}
- .resume a{color:#0645ad;text-decoration:none}
+* {
+  box-sizing: border-box;
 }
-@media screen and (max-width:760px){
- .resume{width:calc(100% - 20px);min-height:0;margin:0 auto 20px;padding:28px 22px}
- .resume-actions{margin:12px auto;align-items:flex-start}
- .resume-actions button{padding:10px;font-size:11px}
- .resume-head h1{font-size:25pt}
- .resume-title{font-size:11pt}
- .contact{font-size:9.5pt;gap:5px}
- .contact a i{font-size:14px}
- .resume h2{font-size:16pt}
- .resume p,.resume-list li{font-size:10.5pt}
+html {
+  background: #eef2f7;
+}
+body {
+  margin: 0;
+  background: #eef2f7;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.resume-actions {
+  width: min(100% - 28px, 210mm);
+  margin: 20px auto 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.resume-actions a {
+  color: #26364a;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+.resume-actions button,
+.resume-error button {
+  border: 0;
+  border-radius: 7px;
+  background: #111827;
+  color: #fff;
+  padding: 11px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.resume {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto 35px;
+  background: #fff;
+  padding: 17mm 15mm 15mm;
+  box-shadow: 0 12px 42px #0f172a18;
+}
+.resume-head {
+  text-align: center;
+  margin: 0 0 19px;
+}
+.resume-head h1 {
+  font-size: 27pt;
+  line-height: 1.15;
+  margin: 0 0 5px;
+  font-weight: 700;
+  letter-spacing: -0.35px;
+}
+.resume-title {
+  font-size: 12.5pt;
+  line-height: 1.35;
+  font-weight: 400;
+  color: #111;
+}
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 17px;
+  font-size: 11pt;
+  line-height: 1.5;
+}
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #0645ad;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.contact a i {
+  font-size: 17px;
+  color: #000000 !important;
+}
+.contact a {
+  color: #0645ad;
+}
+.resume-actions button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.contact-separator {
+  color: #111;
+  margin: 0 1px;
+}
+.resume section {
+  margin: 16px 0 0;
+}
+.resume h2 {
+  font-size: 18pt;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid #bfc3c8;
+  color: #080808;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+.resume p {
+  font-size: 11.1pt;
+  line-height: 1.48;
+  margin: 7px 0;
+  color: #111;
+}
+.resume p b,
+.resume li b {
+  font-weight: 700;
+}
+.resume-list {
+  margin: 7px 0 0;
+  padding-left: 26px;
+}
+.resume-list li {
+  font-size: 11.1pt;
+  line-height: 1.48;
+  padding-left: 4px;
+  margin: 2px 0;
+}
+.resume .muted {
+  color: #333;
+}
+.resume footer {
+  display: none;
+}
+.draft-note {
+  font-size: 10px;
+  color: #7c3d00;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  padding: 8px 10px;
+  margin: -7mm 0 8mm;
+  text-align: center;
+  border-radius: 5px;
+}
+.resume-loading,
+.resume-error {
+  text-align: center;
+  padding: 80px 20px;
+  color: #64748b;
+}
+.resume-error h1 {
+  color: #172033;
+}
+.resume-error button {
+  margin-top: 12px;
+}
+@page {
+    size: A4;
+    margin: 18mm 15mm 15mm 15mm;
+}
+@media print {
+  html,
+  body {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+  }
+  .resume-actions,
+  .draft-note {
+    display: none !important;
+  }
+  .resume {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 17mm 15mm 15mm;
+    box-shadow: none;
+  }
+  .resume section {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+  .resume h2 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .resume p,
+  .resume li {
+    orphans: 2;
+    widows: 2;
+  }
+  .resume a {
+    color: #0645ad;
+    text-decoration: none;
+  }
+}
+@media screen and (max-width: 760px) {
+  .resume {
+    width: calc(100% - 20px);
+    min-height: 0;
+    margin: 0 auto 20px;
+    padding: 28px 22px;
+  }
+  .resume-actions {
+    margin: 12px auto;
+    align-items: flex-start;
+  }
+  .resume-actions button {
+    padding: 10px;
+    font-size: 11px;
+  }
+  .resume-head h1 {
+    font-size: 25pt;
+  }
+  .resume-title {
+    font-size: 11pt;
+  }
+  .contact {
+    font-size: 9.5pt;
+    gap: 5px;
+  }
+  .contact a i {
+    font-size: 14px;
+  }
+  .resume h2 {
+    font-size: 16pt;
+  }
+  .resume p,
+  .resume-list li {
+    font-size: 10.5pt;
+  }
 }

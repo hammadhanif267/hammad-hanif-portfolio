@@ -24,14 +24,14 @@
       "id": "project-1",
       "title": "KIPS College Website",
       "description": "A responsive full-stack college website with clear academic\n                                information and modern presentation.",
-      "category": "Next.js · React · Node.js",
+      "category": "Educational Website Next.js · React · Node.js",
+      "type": "Full Stack Website",
       "tags": [
         "Next.js",
         "React.js",
         "Node.js",
         "MongoDB"
       ],
-      "type": "Full Stack Website",
       "url": "https://kips-college-website.vercel.app/",
       "image": "images/kips-college.png",
       "imageAlt": "KIPS College Website project cover"

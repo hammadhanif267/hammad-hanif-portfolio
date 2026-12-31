@@ -2,7 +2,7 @@
   "projects": [
     {
       "id": "project-1798702755884",
-      "title": "Classic",
+      "title": "Classic Auto World",
       "description": "dfghjk",
       "category": "Next.js · React · Node.js",
       "type": "Full Stack Website",
@@ -12,7 +12,7 @@
         "Node.js",
         "MongoDB"
       ],
-      "url": "https://kips-college-website.vercel.app/",
+      "url": "https://classicautospart.com",
       "image": "images/kips-college.png",
       "imageAlt": "KIPS College Website project cover"
     },

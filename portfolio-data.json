@@ -1,6 +1,26 @@
 {
   "projects": [
     {
+      "id": "project-1798706771603",
+      "title": "Classic Auto World – Auto Parts E-commerce Website",
+      "description": "Developed an auto parts e-commerce website with vehicle and SKU search, shopping cart, order tracking and part request features.",
+      "category": "E-commerce, Automotive, Next.js",
+      "type": "E-commerce Website",
+      "tags": [
+        "auto parts",
+        "e-commerce",
+        "Next.js",
+        "car parts",
+        "classic cars",
+        "vehicle search",
+        "order tracking",
+        "UAE"
+      ],
+      "url": "https://classicautospart.com",
+      "image": "images/classic-project-1798706765980.png",
+      "imageAlt": "Toyota Land Cruiser featured on the Classic Auto World auto parts website"
+    },
+    {
       "id": "project-1",
       "title": "KIPS College Website",
       "description": "A responsive full-stack college website with clear academic\n                                information and modern presentation.",

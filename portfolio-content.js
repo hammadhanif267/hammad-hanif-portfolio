@@ -12,6 +12,12 @@
     setText('.hero-eyebrow', profile.eyebrow); setText('.hero-content h1', profile.headline); setText('.hero-description', profile.description);
     const availability = document.querySelector('.hero-availability span:last-child'); if (availability && profile.availability) availability.textContent = profile.availability;
     if (profile.email) document.querySelectorAll('a[href^="mailto:"]').forEach(a => { a.href = 'mailto:' + profile.email; });
+    const socialTargets = [
+      ['[aria-label="Facebook"]', profile.facebook],
+      ['[aria-label="Instagram"]', profile.instagram],
+      ['[aria-label="WhatsApp"]', profile.whatsapp ? `https://wa.me/${String(profile.whatsapp).replace(/\D/g,'').replace(/^0/, '92')}` : '']
+    ];
+    socialTargets.forEach(([selector, href]) => { const link = document.querySelector(`.social-links ${selector}`); if (link && href) link.href = href; });
     document.querySelectorAll('a[href$="Hammad_Hanif_Resume.pdf"], a[data-resume-link]').forEach(a => { a.href = 'resume.html'; a.removeAttribute('download'); });
     if (Array.isArray(data.projects)) {
       const grid = document.querySelector('.projects-grid');

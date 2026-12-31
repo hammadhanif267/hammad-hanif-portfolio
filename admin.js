@@ -5,8 +5,9 @@
   const seed = {
     projects: defaults.projects || [], profile: {
       name: 'Hammad Hanif', title: 'Full Stack Developer | React | Next.js | Node.js | Python | AI | WordPress',
-      email: 'hamadhanif267@gmail.com', phone: '', location: 'Chichawatni, Pakistan',
+      email: 'hamadhanif267@gmail.com', phone: '03191637629', location: 'Chichawatni, Pakistan',
       github: 'https://github.com/hammadhanif267', linkedin: 'https://www.linkedin.com/in/hammadhanif-dev/', website: 'https://hammad-hanif-portfolio.vercel.app',
+      facebook: 'https://www.facebook.com/thehammaddev', instagram: 'https://www.instagram.com/thehammaddev/', whatsapp: '03191637629',
       summary: 'Full Stack Developer skilled in Next.js, React.js, Node.js, MongoDB, and Python, with experience building web apps, REST APIs, WordPress sites, and AI/ML projects.',
       eyebrow: 'FULL STACK DEVELOPER · NEXT.JS · PYTHON · AI', headline: 'I build scalable web applications.',
       description: "I'm Hammad Hanif, a Software Engineering graduate and Full Stack Developer. I build responsive business websites, web applications, REST APIs and practical AI products with modern technologies.",
@@ -59,13 +60,13 @@
     $('#projectCount').textContent = data.projects.length;
     $('#projectList').innerHTML = data.projects.map(p => `<article class="project-row"><div class="project-thumb">${p.image ? `<img src="${escape(p.image)}" alt="">` : '<i class="fa-regular fa-image"></i>'}</div><div class="project-info"><b>${escape(p.title)}</b><span>${escape(p.category || p.type || 'Portfolio project')}</span></div><button class="row-action edit" data-edit="${escape(p.id)}" aria-label="Edit project"><i class="fa-solid fa-pen"></i></button><button class="row-action delete" data-delete="${escape(p.id)}" aria-label="Delete project"><i class="fa-solid fa-trash"></i></button></article>`).join('') || '<div class="empty">No projects yet. Add your first project.</div>';
     const f = $('#cvForm'), p = data.profile;
-    ['name','title','email','phone','location','github','linkedin','website','summary','eyebrow','headline','description','availability'].forEach(k => { f.elements[k].value = p[k] || ''; });
+    ['name','title','email','phone','location','github','linkedin','website','facebook','instagram','whatsapp','summary','eyebrow','headline','description','availability'].forEach(k => { f.elements[k].value = p[k] || ''; });
     f.elements.skillsText.value = data.skills.map(x => `${x.category} | ${x.description || ''} | ${(x.tags || []).join(', ')}`).join('\n');
     f.elements.experienceText.value = data.experience.map(x => `${x.role} | ${x.company} | ${x.location || ''} | ${x.period || ''} | ${x.description || ''} | ${(x.tags || []).join(', ')}`).join('\n');
     f.elements.educationText.value = data.education.map(x => `${x.degree} | ${x.institution} | ${x.period || ''} | ${x.description || ''}`).join('\n');
     f.elements.certificationsText.value = data.certifications.map(x => `${x.name} | ${x.issuer || ''} | ${x.description || ''}`).join('\n');
     f.elements.languagesText.value = data.languages.map(x => `${x.name} | ${x.level || ''}`).join('\n');
-    $('#resumeStatus').textContent = data.profile.resumeUploadedAt ? `Last uploaded: ${data.profile.resumeUploadedAt}` : 'Existing PDF: Hammad_Hanif_Resume.pdf';
+    if ($('#resumeStatus')) $('#resumeStatus').textContent = data.profile.resumeUploadedAt ? `Last uploaded: ${data.profile.resumeUploadedAt}` : 'Existing PDF: Hammad_Hanif_Resume.pdf';
     $('#cvProjectSummary').innerHTML = data.projects.map(p => `<div><b>${escape(p.title)}</b><small>${escape(p.category || p.type || '')}</small></div>`).join('') || '<small>No projects added yet.</small>';
   }
   function openTab(tab) {
@@ -85,6 +86,7 @@
   $('#logoutBtn').onclick = async () => { try { await api({ action: 'logout' }); } finally { localStorage.removeItem(KEY); location.reload(); } };
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => openTab(b.dataset.tab));
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => openTab(b.dataset.go));
+  document.querySelectorAll('[data-add-line]').forEach(button => button.addEventListener('click', () => { const field = $('#cvForm').elements[button.dataset.addLine]; const line = button.dataset.template || ''; field.value = field.value.trim() ? `${field.value.trim()}\n${line}` : line; field.focus(); field.setSelectionRange(field.value.length, field.value.length); }));
   function openProject(p) {
     const f = $('#projectForm'); f.reset(); f.elements.id.value = p?.id || '';
     ['title','description','category','type','url','image','imageAlt'].forEach(k => f.elements[k].value = p?.[k] || '');
@@ -122,7 +124,7 @@
     e.preventDefault(); const f = e.currentTarget;
     try {
       data.profile = { ...data.profile };
-      ['name','title','email','phone','location','github','linkedin','website','summary','eyebrow','headline','description','availability'].forEach(k => data.profile[k] = f.elements[k].value.trim());
+      ['name','title','email','phone','location','github','linkedin','website','facebook','instagram','whatsapp','summary','eyebrow','headline','description','availability'].forEach(k => data.profile[k] = f.elements[k].value.trim());
       data.skills = lines(f.elements.skillsText.value, 3).map(a => ({ category: a[0], description: a[1], tags: a[2].split(',').map(x => x.trim()).filter(Boolean) }));
       data.experience = lines(f.elements.experienceText.value, 6).map(a => ({ role:a[0], company:a[1], location:a[2], period:a[3], description:a[4], tags:a[5].split(',').map(x=>x.trim()).filter(Boolean) }));
       data.education = lines(f.elements.educationText.value, 4).map(a => ({ degree:a[0], institution:a[1], period:a[2], description:a[3] }));
@@ -132,7 +134,7 @@
     } catch (error) { toast(error.message, true); }
   };
   function fileToBase64(file) { return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onerror = () => reject(new Error('Could not read the selected file.')); reader.onload = () => resolve(String(reader.result).split(',')[1]); reader.readAsDataURL(file); }); }
-  $('#resumeFile').onchange = async e => {
+  if ($('#resumeFile')) $('#resumeFile').onchange = async e => {
     const file = e.target.files[0]; if (!file) return;
     if (file.type !== 'application/pdf') { toast('Please select a PDF file.', true); e.target.value = ''; return; }
     if (file.size > 2.8 * 1024 * 1024) { toast('Please choose a PDF smaller than 2.8 MB.', true); e.target.value = ''; return; }

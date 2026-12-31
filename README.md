@@ -40,3 +40,10 @@ The admin panel uploads image/PDF binaries through the protected `/api/admin` Ve
 - Vercel must deploy from the repository branch configured in `GITHUB_BRANCH`.
 - A custom 404 page is provided as `404.html`; `500.html` is included for use as a generic server-error page.
 - Favicon and Open Graph/social preview assets on the public portfolio are preserved.
+
+
+## CV editing and PDF export
+- Edit all CV/profile sections from Admin → CV & Skills. Add another entry using the Add buttons below each list editor; projects are managed in the Projects tab and automatically appear in the CV.
+- Use Preview / Download CV to open the same A4 CV layout. The admin preview reads the current browser draft (`?draft=1`); the public resume page reads published data.
+- To download the updated CV, use Download / Save as PDF and select “Save as PDF” in the browser print dialog. The PDF is generated from the exact same HTML/CSS shown in preview, so the downloaded layout matches the preview.
+- Facebook, Instagram and WhatsApp links are shown in the homepage contact / Hire Me section.

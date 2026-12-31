@@ -229,3 +229,25 @@ body {
     font-size: 10.5pt;
   }
 }
+/* Fix CV PDF page breaking */
+@media print {
+
+    .projects-section li,
+    .project-list li,
+    .resume-projects li,
+    .cv-projects li,
+    li {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    h2, h3 {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+    }
+
+    .section-title {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+    }
+}

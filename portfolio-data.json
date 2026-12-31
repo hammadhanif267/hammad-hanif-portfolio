@@ -1,17 +1,37 @@
 {
   "projects": [
     {
+      "id": "project-1798706771603",
+      "title": "Classic Auto World – Auto Parts E-commerce Website",
+      "description": "Developed an auto parts e-commerce website with vehicle and SKU search, shopping cart, order tracking and part request features.",
+      "category": "E-commerce, Automotive, Next.js",
+      "type": "E-commerce Website",
+      "tags": [
+        "auto parts",
+        "e-commerce",
+        "Next.js",
+        "car parts",
+        "classic cars",
+        "vehicle search",
+        "order tracking",
+        "UAE"
+      ],
+      "url": "https://classicautospart.com",
+      "image": "images/classic-project-1798706765980.png",
+      "imageAlt": "Toyota Land Cruiser featured on the Classic Auto World auto parts website"
+    },
+    {
       "id": "project-1",
       "title": "KIPS College Website",
       "description": "A responsive full-stack college website with clear academic\n                                information and modern presentation.",
-      "category": "Next.js · React · Node.js",
+      "category": "Educational Website, Next.js",
+      "type": "Full Stack Website",
       "tags": [
         "Next.js",
         "React.js",
         "Node.js",
         "MongoDB"
       ],
-      "type": "Full Stack Website",
       "url": "https://kips-college-website.vercel.app/",
       "image": "images/kips-college.png",
       "imageAlt": "KIPS College Website project cover"
@@ -105,14 +125,14 @@
     "github": "https://github.com/hammadhanif267",
     "linkedin": "https://www.linkedin.com/in/hammadhanif-dev/",
     "website": "https://hammad-hanif-portfolio.vercel.app/",
+    "facebook": "https://www.facebook.com/thehammaddev",
+    "instagram": "https://www.instagram.com/thehammaddev/",
+    "whatsapp": "03191637629",
     "summary": "Full Stack Developer skilled in Next.js, React.js, Node.js, MongoDB, and Python, with experience building web apps, REST APIs, WordPress sites, and AI/ML projects.",
     "eyebrow": "FULL STACK DEVELOPER · NEXT.JS · PYTHON · AI",
     "headline": "I build scalable web applications.",
     "description": "I'm Hammad Hanif, a Software Engineering graduate and Full Stack Developer. I build responsive business websites, web applications, REST APIs and practical AI products with modern technologies.",
-    "availability": "Available for full-stack and WordPress projects.",
-    "facebook": "https://www.facebook.com/thehammaddev",
-    "instagram": "https://www.instagram.com/thehammaddev/",
-    "whatsapp": "03191637629"
+    "availability": "Available for full-stack and WordPress projects."
   },
   "skills": [
     {

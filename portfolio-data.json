@@ -2,7 +2,7 @@
   "projects": [
     {
       "id": "project-1",
-      "title": "KIPS College Website from",
+      "title": "KIPS College Website",
       "description": "A responsive full-stack college website with clear academic\n                                information and modern presentation.",
       "category": "Next.js · React · Node.js",
       "type": "Full Stack Website",

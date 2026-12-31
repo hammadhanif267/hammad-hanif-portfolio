@@ -1,0 +1,305 @@
+<!doctype html>
+<!-- cspell:ignore Hammad Hanif Supabase -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Portfolio Admin | Hammad Hanif</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+    <style>
+      .password-field {
+        position: relative;
+        display: block;
+      }
+      .password-field input {
+        width: 100%;
+        padding-right: 3rem;
+      }
+      .password-toggle {
+        position: absolute;
+        top: 50%;
+        right: 0.55rem;
+        transform: translateY(-50%);
+        padding: 0.45rem;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+      }
+      .password-toggle:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section id="loginView" class="login-wrap">
+        <div class="login-card">
+          <a class="brand" href="index.html"
+            ><i class="fa-solid fa-code"></i> Hammad Hanif</a
+          >
+          <div class="eyebrow">PRIVATE WORKSPACE</div>
+          <h1>Welcome back</h1>
+          <p>Sign in to manage your portfolio content.</p>
+          <form id="loginForm">
+            <label
+              >Email<input
+                id="loginEmail"
+                type="email"
+                autocomplete="username"
+                required
+                placeholder="Admin email" /></label
+            ><label
+              >Password<span class="password-field"
+                ><input
+                  id="loginPassword"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                  placeholder="Password" /><button
+                  type="button"
+                  class="password-toggle"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                  onclick="const input=document.getElementById('loginPassword'); input.type=input.type==='password'?'text':'password'; const icon=this.querySelector('i'); icon.classList.toggle('fa-eye',input.type==='password'); icon.classList.toggle('fa-eye-slash',input.type==='text'); this.setAttribute('aria-label',input.type==='password'?'Show password':'Hide password'); this.setAttribute('aria-pressed',input.type==='text');"
+                  ><i class="fa-solid fa-eye"></i></button></span
+            ></label
+            ><button class="primary full" type="submit">
+              Sign in <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <p id="loginError" class="error" role="alert"></p>
+          </form>
+          <a class="back-link" href="index.html"
+            ><i class="fa-solid fa-arrow-left"></i> Back to portfolio</a
+          >
+          <div class="security-note">
+            <i class="fa-solid fa-triangle-exclamation"></i
+            ><span
+              >Protected server-side login. Your password is stored only in
+              Vercel environment variables.</span
+            >
+          </div>
+        </div>
+      </section>
+      <section id="dashboardView" class="dashboard hidden">
+        <aside class="sidebar">
+          <a class="brand" href="index.html"
+            ><i class="fa-solid fa-code"></i> Hammad Hanif</a
+          >
+          <div class="side-label">WORKSPACE</div>
+          <button class="side-link active" data-tab="overview">
+            <i class="fa-solid fa-grid-2"></i> Overview</button
+          ><button class="side-link" data-tab="projects">
+            <i class="fa-solid fa-folder-open"></i> Projects</button
+          ><button class="side-link" data-tab="profile">
+            <i class="fa-solid fa-user-pen"></i> Profile & CV
+          </button>
+          <div class="side-bottom">
+            <a href="index.html"
+              ><i class="fa-solid fa-arrow-up-right-from-square"></i> View
+              website</a
+            ><button id="logoutBtn">
+              <i class="fa-solid fa-right-from-bracket"></i> Log out
+            </button>
+          </div>
+        </aside>
+        <div class="main-panel">
+          <header class="topbar">
+            <div>
+              <div class="eyebrow">PORTFOLIO CONTROL</div>
+              <h1 id="pageTitle">Overview</h1>
+            </div>
+            <span class="admin-pill"
+              ><i class="fa-solid fa-circle"></i> Secure admin</span
+            >
+          </header>
+          <div id="overviewTab" class="tab-panel">
+            <div class="welcome">
+              <div>
+                <div class="eyebrow">YOUR WEBSITE, YOUR CONTENT</div>
+                <h2>Manage your portfolio.</h2>
+                <p>Add projects, update your intro, or replace your resume.</p>
+              </div>
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div class="stats">
+              <article>
+                <span>Published projects</span
+                ><strong id="projectCount">0</strong
+                ><i class="fa-solid fa-folder-open"></i>
+              </article>
+              <article>
+                <span>Content storage</span><strong>GitHub</strong
+                ><i class="fa-brands fa-github"></i>
+              </article>
+              <article>
+                <span>Database</span><strong>Not used</strong
+                ><i class="fa-solid fa-check"></i>
+              </article>
+            </div>
+            <div class="panel-card">
+              <h3>Quick actions</h3>
+              <div class="quick-actions">
+                <button class="quick" data-go="projects">
+                  <i class="fa-solid fa-plus"></i><b>Add a project</b
+                  ><small>Create a new portfolio item</small></button
+                ><button class="quick" data-go="profile">
+                  <i class="fa-solid fa-file-arrow-up"></i><b>Update your CV</b
+                  ><small>Upload a new resume PDF</small>
+                </button>
+              </div>
+            </div>
+            <div class="notice">
+              <i class="fa-solid fa-circle-info"></i>
+              <div>
+                <b>How publishing works</b>
+                <p>
+                  Save your edits as drafts, then click Publish Changes. Your
+                  portfolio-data.json file is updated in GitHub and Vercel
+                  automatically redeploys your live website. No MongoDB or
+                  Supabase database is used.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div id="projectsTab" class="tab-panel hidden">
+            <div class="section-toolbar">
+              <div>
+                <h2>Your projects</h2>
+                <p>Add, edit, or remove items shown in the Projects section.</p>
+              </div>
+              <button class="primary" id="addProjectBtn">
+                <i class="fa-solid fa-plus"></i> Add project
+              </button>
+            </div>
+            <div id="projectList" class="project-list"></div>
+          </div>
+          <div id="profileTab" class="tab-panel hidden">
+            <div class="section-toolbar">
+              <div>
+                <h2>Profile & resume</h2>
+                <p>Update the content displayed in your portfolio homepage.</p>
+              </div>
+            </div>
+            <form id="profileForm" class="panel-card form-grid">
+              <label class="wide"
+                >Hero eyebrow<input
+                  name="eyebrow"
+                  placeholder="FULL STACK DEVELOPER · NEXT.JS · PYTHON · AI" /></label
+              ><label class="wide"
+                >Main headline<input
+                  name="headline"
+                  placeholder="I build scalable web applications." /></label
+              ><label class="wide"
+                >Introduction<textarea
+                  name="description"
+                  rows="4"
+                ></textarea></label
+              ><label class="wide"
+                >Availability text<input name="availability" /></label
+              ><label>Email address<input name="email" type="email" /></label>
+              <div class="wide upload-box">
+                <label
+                  >Resume / CV (PDF)<input
+                    id="resumeFile"
+                    type="file"
+                    accept="application/pdf" /></label
+                ><small id="resumeStatus"
+                  >Current resume: Hammad_Hanif_Resume.pdf</small
+                >
+              </div>
+              <button class="primary" type="submit">
+                Save profile changes
+              </button>
+            </form>
+          </div>
+          <footer class="dashboard-footer">
+            <div class="publish-area">
+              <button id="publishBtn" class="primary">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Publish Changes</button
+              ><small id="publishStatus" aria-live="polite"
+                >Draft changes are not live until published.</small
+              >
+            </div>
+            <div>
+              <button id="exportBtn">
+                <i class="fa-solid fa-download"></i> Export backup</button
+              ><label class="import-label"
+                ><i class="fa-solid fa-upload"></i> Import backup<input
+                  id="importFile"
+                  type="file"
+                  accept="application/json" /></label
+              ><button id="resetBtn" class="danger-text">Discard draft</button>
+            </div>
+          </footer>
+        </div>
+      </section>
+    </main>
+    <div id="projectModal" class="modal hidden">
+      <form id="projectForm" class="modal-card">
+        <div class="modal-head">
+          <div>
+            <div class="eyebrow">PROJECT EDITOR</div>
+            <h2 id="modalTitle">Add project</h2>
+          </div>
+          <button
+            type="button"
+            id="closeModal"
+            class="icon-btn"
+            aria-label="Close"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <input type="hidden" name="id" /><label
+          >Project title<input name="title" required /></label
+        ><label
+          >Description<textarea name="description" rows="3" required></textarea>
+        </label>
+        <div class="two-col">
+          <label
+            >Category / technologies<input
+              name="category"
+              placeholder="Next.js · React · Node.js" /></label
+          ><label
+            >Project type<input name="type" placeholder="Full Stack Website"
+          /></label>
+        </div>
+        <label
+          >Tags (comma separated)<input
+            name="tags"
+            placeholder="Next.js, React, API" /></label
+        ><label
+          >Project link<input
+            name="url"
+            type="url"
+            placeholder="https://..." /></label
+        ><label
+          >Image path or URL<input
+            name="image"
+            placeholder="images/my-project.png" /></label
+        ><label>Image alt text<input name="imageAlt" /></label>
+        <div class="modal-actions">
+          <button type="button" class="secondary" id="cancelModal">
+            Cancel</button
+          ><button class="primary" type="submit">Save project</button>
+        </div>
+      </form>
+    </div>
+    <script src="portfolio-defaults.js"></script>
+    <script src="portfolio-content.js"></script>
+    <script src="admin-config.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

@@ -96,5 +96,133 @@
       "imageAlt": "Stock Market Dashboard project cover"
     }
   ],
-  "profile": {}
+  "profile": {
+    "name": "Hammad Hanif",
+    "title": "Full Stack Developer | React | Next.js | Node.js | Python | AI | WordPress",
+    "email": "hamadhanif267@gmail.com",
+    "phone": "",
+    "location": "Chichawatni, Pakistan",
+    "github": "https://github.com/hammadhanif267",
+    "linkedin": "https://www.linkedin.com/in/hammadhanif-dev/",
+    "website": "https://hammad-hanif-portfolio.vercel.app",
+    "summary": "Full Stack Developer skilled in Next.js, React.js, Node.js, MongoDB, and Python, with experience building web apps, REST APIs, WordPress sites, and AI/ML projects.",
+    "eyebrow": "FULL STACK DEVELOPER · NEXT.JS · PYTHON · AI",
+    "headline": "I build scalable web applications.",
+    "description": "I'm Hammad Hanif, a Software Engineering graduate and Full Stack Developer. I build responsive business websites, web applications, REST APIs and practical AI products with modern technologies.",
+    "availability": "Available for full-stack and WordPress projects."
+  },
+  "skills": [
+    {
+      "category": "Frontend",
+      "description": "Responsive, accessible interfaces and production web applications built with modern JavaScript.",
+      "tags": [
+        "Next.js",
+        "React.js",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Tailwind",
+        "Bootstrap"
+      ]
+    },
+    {
+      "category": "Backend",
+      "description": "Server-side applications, REST APIs and secure integrations for full-stack products.",
+      "tags": [
+        "Node.js",
+        "Express.js",
+        "REST APIs",
+        "Flask"
+      ]
+    },
+    {
+      "category": "Databases",
+      "description": "Reliable data layers and models for web, business and analytical applications.",
+      "tags": [
+        "MongoDB",
+        "SQL",
+        "Data Models",
+        "CRUD"
+      ]
+    },
+    {
+      "category": "AI & Machine Learning",
+      "description": "Practical prediction, computer vision and language-model projects built with Python.",
+      "tags": [
+        "TensorFlow",
+        "Keras",
+        "Scikit-learn",
+        "OpenCV",
+        "Hugging Face",
+        "LangChain"
+      ]
+    },
+    {
+      "category": "WordPress",
+      "description": "Responsive business websites using WordPress, Elementor and practical content systems.",
+      "tags": [
+        "WordPress",
+        "Elementor",
+        "Business Sites"
+      ]
+    },
+    {
+      "category": "Development Tools",
+      "description": "Version control, API testing and dependable workflows for shipping projects.",
+      "tags": [
+        "Git",
+        "GitHub",
+        "VS Code",
+        "Postman",
+        "Flask",
+        "Streamlit"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Full Stack Developer Intern",
+      "company": "Rehman Software House",
+      "location": "Chichawatni",
+      "period": "Feb 2021 – Apr 2023",
+      "description": "Built responsive web apps (React/Next.js) and WordPress business websites; contributed to full-stack development and bug fixing.",
+      "tags": [
+        "React.js",
+        "Next.js",
+        "Bug Fixing",
+        "WordPress",
+        "REST APIs"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "BS Software Engineering",
+      "institution": "University of Sahiwal",
+      "period": "2020 – 2024 · CGPA 3.18 / 4",
+      "description": "Graduated from the University of Sahiwal with a broad foundation in software engineering, web development, databases and applied computing."
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AI & Data Science Specialization",
+      "issuer": "Codanics",
+      "description": "Focused training in artificial intelligence and data science."
+    },
+    {
+      "name": "Azure AI-900",
+      "issuer": "Microsoft",
+      "description": "Microsoft Azure AI fundamentals."
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Professional"
+    },
+    {
+      "name": "Urdu",
+      "level": "Native"
+    }
+  ]
 }

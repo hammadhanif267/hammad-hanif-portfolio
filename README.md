@@ -1,38 +1,42 @@
 # Hammad Hanif Portfolio — Admin publishing setup
 
-This project uses GitHub as the content store and Vercel's serverless function for protected admin actions. It does **not** use MongoDB, Supabase, or a separately managed database/server. The admin password and GitHub token are never placed in frontend JavaScript.
+This portfolio uses GitHub as its content/file store and Vercel serverless functions for protected admin actions. It does **not** use MongoDB, Supabase, or a separately managed backend server.
 
-## 1. Push this project to GitHub and connect it to Vercel
+## Vercel environment variables
 
-Deploy the repository on Vercel with the project root set to the folder containing `index.html`, `api/`, and `portfolio-data.json`. Keep the Vercel project connected to the same GitHub repository/branch that the admin will update.
+Set these in Vercel → Project → Settings → Environment Variables, then redeploy:
 
-## 2. Create a GitHub token
+- `ADMIN_EMAIL` — private admin email
+- `ADMIN_PASSWORD` — long, unique admin password
+- `ADMIN_SESSION_SECRET` — random secret, at least 32 characters
+- `GITHUB_TOKEN` — fine-grained token for this repository only
+- `GITHUB_OWNER` — GitHub account/organization name
+- `GITHUB_REPO` — repository name
+- `GITHUB_BRANCH` — deployment branch, normally `main`
+- `GITHUB_CONTENT_PATH` — optional; defaults to `portfolio-data.json`
 
-Create a GitHub fine-grained personal access token for **only this portfolio repository**. Grant repository **Contents: Read and write** permission. Do not paste this token into any website file or share it publicly.
+The GitHub token needs repository Contents: Read and write and Metadata: Read-only. Keep the token only in Vercel environment variables. Never put it in frontend JavaScript or commit it to GitHub.
 
-## 3. Add Vercel Environment Variables
+## Admin panel
 
-In Vercel → Project → Settings → Environment Variables, add these values for Production (and Preview if you need admin access on previews):
+Open `/admin.html`, sign in, and manage:
 
-- `ADMIN_EMAIL` — your private admin email
-- `ADMIN_PASSWORD` — a long, unique password
-- `ADMIN_SESSION_SECRET` — a random secret string, at least 32 characters
-- `GITHUB_TOKEN` — the fine-grained GitHub token from step 2
-- `GITHUB_OWNER` — GitHub account/organization that owns the repository
-- `GITHUB_REPO` — repository name (not the URL)
-- `GITHUB_BRANCH` — branch Vercel deploys, usually `main`
-- `GITHUB_CONTENT_PATH` — `portfolio-data.json` (optional; this is the default)
+- Projects: add, edit, delete, set an image URL/path, or upload an image from your computer.
+- CV & Skills: edit personal details, summary, technical skills, experience, education, certifications and languages.
+- Preview CV: opens `/resume.html`, a printable CV generated from the same published portfolio data. Use the browser's Print → Save as PDF option to download the latest CV.
+- Optional PDF upload: replaces `Hammad_Hanif_Resume.pdf` in the repository as an archived PDF copy. The dynamic `/resume.html` CV is the version that automatically reflects project/skill/experience edits.
 
-After adding/changing variables, redeploy the Vercel project so the function receives them.
+Draft content is stored in the current browser until **Publish Changes** is pressed. Publishing writes `portfolio-data.json` to GitHub; Vercel's Git integration must be connected to this same repository/branch with automatic deployments enabled.
 
-## 4. Use the admin panel
+## Image and PDF uploads
 
-Open `https://YOUR-DOMAIN/admin.html`. Sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Add/edit projects or profile details. These are drafts in the current browser until you press **Publish Changes**. Publishing writes `portfolio-data.json` to GitHub; Vercel's Git integration then builds and deploys the updated portfolio.
+The admin panel uploads image/PDF binaries through the protected `/api/admin` Vercel function directly to GitHub. No manual GitHub image upload is required. Supported project images: JPG, PNG, WEBP, GIF and AVIF. Maximum upload size: 2.8 MB per file. Uploaded binaries are committed to GitHub immediately; project/CV content remains a draft until Publish Changes.
 
-## Notes and limitations
+## Security and deployment notes
 
-- Admin authentication is checked by `/api/admin` and the session cookie is HttpOnly, Secure, and signed. Credentials and GitHub token are server-side environment variables.
-- CV uploads are embedded in the published JSON as a PDF data URL. Keep the PDF under 3 MB. This makes the public content file larger; for a large CV, replace the PDF in the repository and use its file path instead.
-- Project image field accepts a path already present in the repository (for example `images/my-project.png`) or a publicly accessible image URL. The admin panel does not upload new image binaries to GitHub.
-- The Publish button commits content to the configured GitHub branch. Vercel must be connected to that repository/branch with automatic deployments enabled.
-- Keep the GitHub token private and give it access only to this repository.
+- Authentication is checked server-side by `/api/admin`.
+- The session cookie is HttpOnly, Secure, SameSite=Lax and signed.
+- Credentials and GitHub token are read only from Vercel environment variables.
+- Vercel must deploy from the repository branch configured in `GITHUB_BRANCH`.
+- A custom 404 page is provided as `404.html`; `500.html` is included for use as a generic server-error page.
+- Favicon and Open Graph/social preview assets on the public portfolio are preserved.

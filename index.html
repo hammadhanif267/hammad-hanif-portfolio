@@ -41,6 +41,8 @@
 </head>
 
 <body>
+    <div class="site-loading" role="status"><span class="site-loader"></span><span>Loading portfolio…</span></div>
+    <style>.site-loading{position:fixed;inset:0;z-index:99999;background:#030712;color:#cbd5e1;display:flex;align-items:center;justify-content:center;gap:12px;font:600 13px system-ui;transition:opacity .2s}.site-loader{width:22px;height:22px;border:2px solid #334155;border-top-color:#38bdf8;border-radius:50%;animation:siteSpin .8s linear infinite}@keyframes siteSpin{to{transform:rotate(360deg)}}</style>
     <a class="skip-link" href="#home">Skip to content</a>
     <div class="background-effects" aria-hidden="true">
         <div class="bg-glow bg-glow-one"></div>
@@ -83,7 +85,7 @@
                     <div class="hero-buttons">
                         <a href="#projects" class="btn btn-primary">View My Work <i
                                 class="fa-solid fa-arrow-right"></i></a><a href="#contact" class="btn btn-outline">Let's
-                            Work Together</a><a href="./Hammad_Hanif_Resume.pdf" class="btn btn-outline" download="Hammad_Hanif_Resume.pdf" type="application/pdf">Download Resume <i
+                            Work Together</a><a href="resume.html" class="btn btn-outline" data-resume-link="true">Download Resume <i
                                 class="fa-solid fa-download"></i></a>
                     </div>
                     <div class="hero-availability" data-aos="fade-up" data-aos-delay="250">
@@ -95,7 +97,7 @@
                             aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a
                             href="https://www.linkedin.com/in/hammadhanif-dev/" target="_blank"
                             rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a><a
-                            href="./Hammad_Hanif_Resume.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="View Hammad Hanif resume"><i
+                            href="resume.html" target="_blank" rel="noopener noreferrer" aria-label="View Hammad Hanif resume"><i
                                 class="fa-solid fa-file-arrow-down"></i></a>
                     </div>
                 </div>
@@ -446,10 +448,10 @@
                             <span>React.js</span><span>Next.js</span><span>Bug
                                 Fixing</span><span>WordPress</span><span>REST APIs</span>
                         </div>
-                        <a class="experience-link" href="./Hammad_Hanif_Resume.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf">View Resume
+                        <a class="experience-link" href="resume.html" data-resume-link="true" target="_blank" rel="noopener noreferrer">View Resume
                             <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                        <a class="experience-link resume-download-link" href="./Hammad_Hanif_Resume.pdf"
-                            download="Hammad_Hanif_Resume.pdf" type="application/pdf">Download Resume
+                        <a class="experience-link resume-download-link" href="resume.html" data-resume-link="true"
+                            data-resume-link="true">Download Resume
                             <i class="fa-solid fa-download"></i></a>
                     </article>
                     <article class="experience-card" data-aos="fade-up" data-aos-delay="100">

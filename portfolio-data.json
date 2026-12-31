@@ -1,25 +1,6 @@
 {
   "projects": [
     {
-<<<<<<< HEAD
-=======
-      "id": "project-1798702755884",
-      "title": "Classic Auto World",
-      "description": "dfghjkfghjhfdfghjgffghj",
-      "category": "Next.js · React · Node.js",
-      "type": "Full Stack Website",
-      "tags": [
-        "Next.js",
-        "React.js",
-        "Node.js",
-        "MongoDB"
-      ],
-      "url": "https://classicautospart.com",
-      "image": "images/classic-project-1798703441151.png",
-      "imageAlt": "Classic"
-    },
-    {
->>>>>>> 643c82d87559368f1305e546e4673b4cd9f60969
       "id": "project-1",
       "title": "KIPS College Website",
       "description": "A responsive full-stack college website with clear academic\n                                information and modern presentation.",
